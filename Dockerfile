@@ -1,7 +1,6 @@
 # Stage 1: Builder stage to fetch the content
 FROM alpine:latest AS builder
-RUN apk add --no-cache git
-RUN git clone https://github.com/lishan008/test.git /tmp/git-clone
+RUN apk add --no-cache git && git clone https://github.com/lishan008/test.git /tmp/git-clone
 
 # Stage 2: Final Nginx serving stage
 FROM nginx:alpine
